@@ -1,0 +1,1 @@
+packageSearchIndex = [{"l":"All Packages","u":"allpackages-index.html"},{"l":"controlador"},{"l":"modelo"},{"l":"persistencia"},{"l":"principal"},{"l":"servicio"},{"l":"util"},{"l":"vista"},{"l":"vista.componentes"},{"l":"vista.tabla"}];updateSearchResults();
