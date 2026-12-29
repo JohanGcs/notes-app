@@ -107,13 +107,15 @@ public final class CalculadoraNotas {
         }
 
         int aprobados = 0;
-        double suma = 0.0;
+        // La suma se acumula en BigDecimal: con double, 2.50 + 2.53 da
+        // 5.02999999... y el promedio se redondearía a 2.51 en lugar de 2.52.
+        BigDecimal suma = BigDecimal.ZERO;
         double maxima = Double.NEGATIVE_INFINITY;
         double minima = Double.POSITIVE_INFINITY;
 
         for (Estudiante estudiante : estudiantes) {
             double definitiva = calcularDefinitiva(estudiante);
-            suma += definitiva;
+            suma = suma.add(decimal(definitiva));
             maxima = Math.max(maxima, definitiva);
             minima = Math.min(minima, definitiva);
             if (determinarEstado(definitiva) == EstadoAcademico.APROBADO) {
@@ -122,18 +124,8 @@ public final class CalculadoraNotas {
         }
 
         int total = estudiantes.size();
-        return new ResumenCurso(total, aprobados, total - aprobados,
-                redondear(suma / total), maxima, minima);
-    }
-
-    /**
-     * Redondea un valor a {@value #DECIMALES} decimales.
-     *
-     * @param valor valor a redondear
-     * @return el valor redondeado
-     */
-    private static double redondear(double valor) {
-        return decimal(valor).setScale(DECIMALES, RoundingMode.HALF_UP).doubleValue();
+        double promedio = suma.divide(BigDecimal.valueOf(total), DECIMALES, RoundingMode.HALF_UP).doubleValue();
+        return new ResumenCurso(total, aprobados, total - aprobados, promedio, maxima, minima);
     }
 
     /**

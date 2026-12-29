@@ -43,6 +43,13 @@ final class PruebaCalculadoraNotas {
             iguales(EstadoAcademico.REPROBADO, calc.determinarEstado(2.99));
         });
 
+        caso("promedio con aritmética decimal exacta: (2.50 + 2.53) / 2 = 2.52", () -> {
+            ResumenCurso r = calc.resumir(List.of(
+                    new Estudiante("A1", "Ana", "Ruiz", 2.5, 2.5, 2.5),
+                    new Estudiante("B2", "Luis", "Paz", 2.53, 2.53, 2.53)));
+            iguales(2.52, r.promedio());
+        });
+
         caso("resumen de curso vacío", () -> {
             iguales(ResumenCurso.VACIO, calc.resumir(List.of()));
             iguales(ResumenCurso.VACIO, calc.resumir(null));
